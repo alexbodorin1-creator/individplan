@@ -1,0 +1,8 @@
+# Временные и системные файлы
+~$*.docx
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

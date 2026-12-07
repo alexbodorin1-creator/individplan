@@ -1,0 +1,67 @@
+@startuml use-case
+' Диаграмма вариантов использования — «Мои расходы» (Cheltuielile Mele)
+' Рендер: https://www.plantuml.com/plantuml или расширение PlantUML в VS Code
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor #EEF2FF
+  BorderColor #4F46E5
+}
+
+actor "Пользователь" as User
+actor "Система\n(таймер, проверки)" as System
+
+rectangle "Приложение «Мои расходы»" {
+  usecase "UC1. Добавить транзакцию" as UC1
+  usecase "UC2. Редактировать транзакцию" as UC2
+  usecase "UC3. Удалить транзакцию" as UC3
+  usecase "UC4. Просмотреть список\nи отфильтровать транзакции" as UC4
+  usecase "UC5. Сформировать\nежемесячный отчёт" as UC5
+  usecase "UC6. Управлять категориями" as UC6
+  usecase "UC7. Установить лимит бюджета" as UC7
+  usecase "UC8. Экспортировать данные\n(CSV / JSON)" as UC8
+
+  usecase "Проверить данные\n(валидация)" as V
+  usecase "Подтвердить удаление" as C
+  usecase "Отменить удаление (Undo)" as U
+  usecase "Выбрать категорию" as SC
+  usecase "Создать новую категорию" as NC
+  usecase "Проверить превышение\nбюджета" as B
+  usecase "Сохранить в хранилище" as S
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC7
+User --> UC8
+
+UC1 ..> V : <<include>>
+UC1 ..> SC : <<include>>
+UC1 ..> S : <<include>>
+UC2 ..> V : <<include>>
+UC2 ..> S : <<include>>
+UC3 ..> C : <<include>>
+UC3 ..> S : <<include>>
+U ..> UC3 : <<extend>>
+NC ..> SC : <<extend>>
+UC2 ..> UC4 : <<extend>>
+UC3 ..> UC4 : <<extend>>
+UC8 ..> UC5 : <<extend>>
+
+System --> B
+B ..> UC1 : <<extend>>
+B ..> UC2 : <<extend>>
+
+note right of V
+  сумма > 0, ≤ 1 000 000 000,
+  не более 2 знаков после запятой;
+  дата ГГГГ-ММ-ДД;
+  категория соответствует типу
+end note
+@enduml
